@@ -236,16 +236,35 @@ function draw(t){
  c.drawImage(glow,0,0);
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let t=0,last=0;
-function frame(now){
- if(reduced.matches)return;
- if(now-last>=33){t+=Math.min(.08,(now-last)/1000);draw(t);last=now}
- requestAnimationFrame(frame)
+let t=0,last=0,frameId=0,requestedMotion=false;
+function schedule(){
+ if(!frameId&&!document.hidden&&(!reduced.matches||requestedMotion)){
+  frameId=requestAnimationFrame(frame);
+ }
 }
+function frame(now){
+ frameId=0;
+ if(reduced.matches&&!requestedMotion)return;
+ if(now-last>=33){t+=Math.min(.08,(now-last)/1000);draw(t);last=now}
+ schedule();
+}
+function enableMotion(){
+ requestedMotion=true;
+ schedule();
+}
+function resetMotion(){
+ requestedMotion=false;
+ schedule();
+}
+if(reduced.addEventListener)reduced.addEventListener('change',resetMotion);
+else reduced.addListener(resetMotion);
+document.querySelector('header').addEventListener('click',e=>{
+ if(!e.target.closest('a'))enableMotion();
+});
+document.addEventListener('visibilitychange',schedule);
 window.addEventListener('resize',()=>draw(t));
 draw(t);
-requestAnimationFrame(frame);
-
+schedule();
 const audio=document.querySelector('audio'),track=document.querySelector('#track');
 track.volume=.34;
 audio.volume=.22;
@@ -269,3 +288,4 @@ document.addEventListener('visibilitychange',()=>{
  else startSound();
 });
 startSound();
+

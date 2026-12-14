@@ -2,7 +2,7 @@
 :root {
   --paper:#faf5e8; --ink:#3e392e; --heading:#403524;
   --olive:#496041; --clay:#98482e; --muted:#75684f; --rule:#ded3b9;
-  --writing:"LXGW WenKai","霞鹜文楷","Kaiti SC",KaiTi,"Songti SC",serif;
+  --writing:"LXGW WenKai","霞鹜文楷",AutumnText,AutumnReading,"Kaiti SC",KaiTi,"Songti SC",serif;
 }
 html {border:0;background:radial-gradient(ellipse at 12% 18%,#fff0c859,transparent 68%) fixed,var(--paper)}
 body {background:transparent;

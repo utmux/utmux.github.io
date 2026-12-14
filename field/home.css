@@ -2,11 +2,13 @@
 *{box-sizing:border-box}body{margin:0;background:#faf8f0;color:#26382e;font:16px system-ui}header{position:relative;height:clamp(440px,44vw,78vh);overflow:hidden;color:#163c49}
 canvas{width:100%;height:100%;display:block}nav,section{position:absolute;left:8%;right:8%;display:flex;align-items:center;gap:26px}
 nav{justify-content:flex-end;top:25px;font-weight:600;font-size:14px}a{color:inherit;text-decoration:none}a:hover{color:#a33c1f;text-decoration:underline}
-section{top:24%;display:block}h1,h2,article a{font-family:STSong,"Songti SC",SimSun,serif}h1{font-size:clamp(42px,5vw,90px);letter-spacing:.14em;margin:0 0 14px;display:flex;align-items:center}
-i{background:#b44931;font:15px SimSun;color:white;writing-mode:vertical-rl;padding:6px 4px;border-radius:3px;transform:rotate(5deg)}
+section{top:24%;display:block}h1,h2,article a{font-family:"LXGW WenKai",AutumnText,AutumnReading,STSong,"Songti SC",SimSun,serif}h1{font-size:clamp(42px,5vw,90px);letter-spacing:.14em;margin:0 0 14px;display:flex;align-items:center}
+i{background:#b44931;font:15px AutumnText,AutumnReading,SimSun;color:white;writing-mode:vertical-rl;padding:6px 4px;border-radius:3px;transform:rotate(5deg)}
 main{max-width:890px;margin:auto;padding:32px 6% 60px;box-sizing:content-box}h2{font-size:24px;margin:8px 0 14px}article{display:flex;align-items:baseline;gap:28px;padding:21px 0;border-top:1px solid #dadacb}
 time{font:13px monospace;color:#676d5d}article a{font-size:20px;font-weight:bold;line-height:1.55}
 @media(max-width:700px){header{height:420px}nav{gap:16px}section{top:19%}article{display:grid;gap:8px}article a{font-size:18px}h1{font-size:37px}}
-section small{display:block;margin-left:.12em;color:#294653;font:clamp(16px,1.42vw,22px)/1.5 "LXGW WenKai","霞鹜文楷",KaiTi,serif;letter-spacing:.16em}
-h1{font-family:"LXGW WenKai","霞鹜文楷",KaiTi,serif;font-weight:400;letter-spacing:.1em}
+section small{display:block;margin-left:.12em;color:#294653;font:clamp(16px,1.42vw,22px)/1.5 "LXGW WenKai","霞鹜文楷",AutumnText,AutumnReading,KaiTi,serif;letter-spacing:.16em}
+h1{font-family:"LXGW WenKai","霞鹜文楷",AutumnText,AutumnReading,KaiTi,serif;font-weight:400;letter-spacing:.1em}
 
+
+header canvas{touch-action:manipulation}header section{pointer-events:none}
