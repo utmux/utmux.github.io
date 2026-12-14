@@ -1,0 +1,128 @@
+/* Autumn reading palette. Keep KaTeX and code font metrics independent. */
+:root {
+  --paper:#faf5e8; --ink:#3e392e; --heading:#403524;
+  --olive:#496041; --clay:#98482e; --muted:#75684f; --rule:#ded3b9;
+  --writing:"LXGW WenKai","霞鹜文楷","Kaiti SC",KaiTi,"Songti SC",serif;
+}
+html {border:0;background:radial-gradient(ellipse at 12% 18%,#fff0c859,transparent 68%) fixed,var(--paper)}
+body {background:transparent;
+  color:var(--ink);font-family:var(--writing);font-size:18px;line-height:1.9;height:auto;min-height:100vh}
+body.max-width {max-width:860px;padding-inline:clamp(20px,5vw,42px)}
+body>.content.index {padding-top:0;min-width:0}
+.autumn-nav {display:flex;align-items:center;gap:1.5em;padding:26px 0 22px;border-bottom:1px solid var(--rule);
+  font:17px var(--writing);color:var(--heading)}
+.autumn-nav a {color:inherit;background:none;white-space:nowrap}
+.content .autumn-nav a, .content .autumn-nav a:is(:hover,:focus-visible),
+article.post header .meta a, article.post header .meta a:hover,
+#header-post #nav ul a:hover, #footer-post #nav-footer a:hover {
+  background:none;text-decoration:none;transition:color .18s ease;
+}
+.content .autumn-nav a:is(:hover,:focus-visible),article.post header .meta a:hover,
+#header-post #nav ul a:hover,#header-post #toc a:hover {color:var(--clay)}
+.autumn-brand {display:flex;align-items:center;gap:9px;margin-right:auto;font:26px var(--writing);letter-spacing:.08em}
+article.post {min-width:0}
+article.post header {margin:44px 0 32px}
+article.post header .posttitle {color:var(--heading);font:normal clamp(27px,3vw,36px)/1.46 var(--writing);
+  overflow-wrap:anywhere;letter-spacing:.015em;text-wrap:pretty}
+article.post header .meta {display:flex;flex-wrap:wrap;align-items:center;gap:6px 15px;margin:14px 0 0}
+article.post header .meta * {color:var(--muted);font-size:14px}
+article.post .author {display:none}
+article.post .e-content {display:block;line-height:1.95;overflow-wrap:anywhere}
+article.post .e-content p {margin:1em 0;line-height:inherit;hyphens:none}
+article.post .e-content :is(h1,h2,h3,h4) {color:var(--olive);font-family:var(--writing);line-height:1.5;
+  text-decoration:none;margin:1.85em 0 .6em;scroll-margin-top:28px}
+article.post .e-content h2 {font-size:1.38em;border-bottom:1px solid var(--rule);padding-bottom:.32em}
+article.post .e-content h2:before {content:none}
+article.post .e-content blockquote:before {
+  content:"“";position:absolute;left:0;top:.08em;font:52px/1 Georgia,serif;color:#a89f64;
+}
+article.post .e-content blockquote>p+p {margin-top:1em}
+article.post .e-content blockquote>p>strong:first-child {
+  color:var(--olive);font-weight:600;
+  background:linear-gradient(transparent 67%,#cad19570 67%);padding:0 .08em
+}
+article.post .e-content blockquote>p+p>strong:first-child {
+  color:var(--clay);background:linear-gradient(transparent 67%,#eac18a80 67%)
+}
+article.post .e-content h3 {font-size:1.17em}
+article.post .e-content blockquote {position:relative;margin:1.5em 0;padding:.1em 0 .1em 1.8em;background:none;
+  border:0;color:#4a4939;font:inherit}
+article.post .e-content blockquote>p {margin:.35em 0;color:inherit}
+article.post .e-content :is(ul,ol) {line-height:inherit;padding-left:1.45em}
+article.post .e-content hr {border:0;border-top:1px solid var(--rule);margin:2em 0}
+article.post .e-content img {max-width:100%;height:auto;margin:1.2em auto}
+article.post .e-content :is(pre,code) {font-family:Consolas,"Liberation Mono",monospace}
+article.post .e-content :not(pre)>code {font-size:.86em;color:#48583c;background:#777e4214;
+  border:0;padding:.12em .3em;border-radius:4px;white-space:normal;overflow-wrap:anywhere}
+article.post .e-content :is(figure.highlight,pre,table,.katex-display) {max-width:100%;overflow-x:auto}
+article.post .e-content pre {font-size:14px;line-height:1.65;white-space:pre;overflow-wrap:normal}
+article.post .e-content pre code {font-size:inherit;line-height:inherit}
+article.post .e-content table {font-size:.91em;line-height:1.65;overflow-wrap:normal}
+article.post .e-content .katex {font-size:1.05em;letter-spacing:normal;overflow-wrap:normal}
+article.post .e-content .katex-display {padding:.48em .15em;margin:1em 0}
+article.post .e-content .katex-display>.katex {width:max-content;min-width:100%}
+article.post .e-content .katex .base {white-space:nowrap}
+@media(max-width:700px){
+ body.max-width {font-size:17px}
+ .autumn-nav {gap:14px;font-size:16px;padding:18px 0}
+ .autumn-brand {font-size:21px;gap:5px}
+ article.post header {margin:26px 0 20px}
+ article.post .e-content blockquote {padding-left:1.4em}
+}
+#footer-post {border-top:1px solid var(--rule);background:var(--paper)}
+#footer-post #actions-footer a {color:#67532e}
+article.post .e-content .katex-display .katex-html {text-align:center}
+article.post .e-content :not(.katex-display)>.katex {max-width:100%}
+article.post .e-content .katex .cjk_fallback {font-family:var(--writing)}
+@media(min-width:501px) and (max-width:980px){.autumn-nav{padding-right:50px}}
+#header-post,#footer-post,#footer {font-family:var(--writing);color:var(--muted)}
+#header-post #nav,#header-post #actions,#footer-post #actions-footer {font:16px/1.6 var(--writing)}
+#header-post #nav ul a,#header-post #menu-icon.active {color:var(--muted)}
+#header-post #toc {max-width:clamp(208px,calc(50vw - 420px),320px);text-align:left;
+  padding:0 18px 12px 16px;border-left:1px solid var(--rule);line-height:1.65;overflow-wrap:anywhere}
+#header-post #toc li {font:15px/1.6 var(--writing);color:var(--muted);margin:.45em 0}
+#header-post #toc .toc-level-2 {font-size:16px;color:var(--ink)}
+#header-post #toc .toc-level-2:before {content:none}
+#header-post #toc ol {padding:0;margin:0}
+#header-post #toc .toc-child {padding-left:.75em}
+#header-post #toc .toc-level-1>.toc-child {padding-left:0}
+#header-post #toc :is(.toc-level-3,.toc-level-4) {font-size:15px;color:var(--muted)}
+#header-post #toc .toc-link {font-family:var(--writing)}
+#header-post #toc .toc-level-1>.toc-link {display:inline}
+#header-post #toc .toc-level-1>.toc-link:not(:only-child) {display:none}
+#header-post #menu {background:var(--paper);margin-right:0;padding:0 1rem .7rem}
+#header-post #menu-icon,#header-post #menu-icon-tablet {margin-right:1.4rem}
+@media(min-width:501px){
+ #header-post {top:1.45rem}
+ #header-post #menu {position:absolute;top:2.7rem;right:0;max-width:90vw;width:265px;
+   max-height:calc(100vh - 5rem);overflow:auto;border-radius:8px;box-shadow:0 6px 24px #78522115;padding-top:12px}
+ #header-post #nav ul {display:flex;flex-wrap:wrap;gap:8px 14px}
+ #header-post #nav ul li {border:0;margin:0}
+ #header-post #nav ul a {margin:0}
+ #header-post #actions {margin:1rem 0;float:none;width:100%}
+ #header-post #toc {float:none;margin-top:1rem;padding-right:0;max-width:100%;max-height:none}
+}
+@media(min-width:1440px){
+ #header-post #menu {width:min(310px,calc(50vw - 430px));background:none;box-shadow:none}
+}
+
+/* A small leaf follows the active link without moving the text. */
+.autumn-nav a,#header-post #toc .toc-link {position:relative}
+.autumn-nav a::after,#header-post #toc .toc-link::before {
+  content:"";position:absolute;width:9px;height:6px;background:#798542;
+  border-radius:100% 0 100% 0;opacity:0;pointer-events:none;
+  transform:translateY(3px) rotate(-36deg);transition:opacity .18s,transform .24s ease-out
+}
+.autumn-nav a::after {left:calc(50% - 4px);bottom:-6px}
+#header-post #toc .toc-link::before {left:-14px;top:.36em}
+.autumn-nav a:is(:hover,:focus-visible)::after,
+#header-post #toc .toc-link:is(:hover,:focus-visible)::before {
+  opacity:1;transform:translateY(0) rotate(-8deg)
+}
+.content .autumn-nav .autumn-brand,#header-post #toc .toc-level-2 {color:var(--olive)}
+article.post .e-content a:not(.markdownIt-Anchor) {color:var(--olive);background:none;
+  text-decoration:underline;text-decoration-color:#a8ac80;text-underline-offset:.22em}
+article.post .e-content a:not(.markdownIt-Anchor):hover {color:var(--clay);text-decoration-color:currentColor}
+@media(prefers-reduced-motion:reduce){
+ .autumn-nav a::after,#header-post #toc .toc-link::before {transition:none}
+}

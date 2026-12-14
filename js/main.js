@@ -111,3 +111,14 @@ $(document).ready(function() {
     }
   }
 });
+
+// Directory URLs work on the web. A local file preview needs the actual document.
+if (location.protocol === 'file:') {
+  for (const link of document.links) {
+    const target = new URL(link.href);
+    if (target.protocol === 'file:' && target.pathname.endsWith('/')) {
+      target.pathname += 'index.html';
+      link.href = target.href;
+    }
+  }
+}

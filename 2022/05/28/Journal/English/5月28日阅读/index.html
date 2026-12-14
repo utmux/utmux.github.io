@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang=zh>
+
 <head>
     <!-- so meta -->
     <meta charset="utf-8">
@@ -27,17 +28,17 @@
     
       
         
-          <link rel="shortcut icon" href="/images/favicon.ico">
+          <link rel="shortcut icon" href="../../../../../../images/persimmon.svg">
         
       
       
         
-          <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
+          <link rel="icon" type="image/png" href="../../../../../../images/persimmon-192.png" sizes="192x192">
         
       
       
         
-          <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+          <link rel="apple-touch-icon" sizes="180x180" href="../../../../../../images/persimmon-180.png">
         
       
     
@@ -52,7 +53,13 @@
 
     <!-- styles -->
     
-<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="../../../../../../css/style.css">
+
+    
+<link rel="stylesheet" href="../../../../../../lib/katex/katex.min.css">
+
+    
+<link rel="stylesheet" href="../../../../../../css/autumn.css">
 
     <!-- persian styles -->
     
@@ -61,21 +68,7 @@
     
 	<!-- mathjax -->
 	
-		<script type="text/x-mathjax-config">
-		  MathJax.Hub.Config({
-			tex2jax: {
-			  skipTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
-			  inlineMath: [['$','$']]
-			}
-		  });
-		</script>
-		<script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-MML-AM_CHTML' async></script>
-	
-<!-- hexo injector head_end start -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
-<!-- hexo injector head_end end --></head>
+</head>
 
 <body class="max-width mx-auto px3 ltr">
     
@@ -87,21 +80,21 @@
     <span id="nav">
       <ul>
         <!--
-       --><li><a href="/">首页</a></li><!--
+       --><li><a href="../../../../../../index.html">首页</a></li><!--
      --><!--
-       --><li><a href="/categories/Embedded-Linux/">嵌入式/Linux</a></li><!--
+       --><li><a href="../../../../../../categories/Embedded-Linux/index.html">嵌入式/Linux</a></li><!--
      --><!--
-       --><li><a href="/categories/Programming/">编程算法</a></li><!--
+       --><li><a href="../../../../../../categories/Programming/index.html">编程算法</a></li><!--
      --><!--
-       --><li><a href="/categories/Research-AI/">学术研究</a></li><!--
+       --><li><a href="../../../../../../categories/Research-AI/index.html">学术研究</a></li><!--
      --><!--
-       --><li><a href="/categories/Journal/">生活随笔</a></li><!--
+       --><li><a href="../../../../../../categories/Journal/index.html">生活随笔</a></li><!--
      --><!--
-       --><li><a href="/archives/">时间轴</a></li><!--
+       --><li><a href="../../../../../../archives/index.html">时间轴</a></li><!--
      --><!--
-       --><li><a href="/about/">关于</a></li><!--
+       --><li><a href="../../../../../../about/index.html">关于</a></li><!--
      --><!--
-       --><li><a href="/search/">搜索</a></li><!--
+       --><li><a href="../../../../../../search/index.html">搜索</a></li><!--
      -->
       </ul>
     </span>
@@ -109,10 +102,10 @@
     <span id="actions">
       <ul>
         
-        <li><a class="icon" aria-label="上一篇" href="/2022/05/29/Journal/English/5%E6%9C%8829%E6%97%A5%E9%98%85%E8%AF%BB/"><i class="fa-solid fa-chevron-left" aria-hidden="true" onmouseover="$('#i-prev').toggle();" onmouseout="$('#i-prev').toggle();"></i></a></li>
+        <li><a class="icon" aria-label="上一篇" href="../../../../29/Journal/English/5%E6%9C%8829%E6%97%A5%E9%98%85%E8%AF%BB/"><i class="fa-solid fa-chevron-left" aria-hidden="true" onmouseover="$('#i-prev').toggle();" onmouseout="$('#i-prev').toggle();"></i></a></li>
         
         
-        <li><a class="icon" aria-label="下一篇" href="/2022/05/27/Journal/Monthly-Log/5%E6%9C%8827%E6%97%A5%E5%AD%A6%E4%B9%A0%E6%83%85%E5%86%B5/"><i class="fa-solid fa-chevron-right" aria-hidden="true" onmouseover="$('#i-next').toggle();" onmouseout="$('#i-next').toggle();"></i></a></li>
+        <li><a class="icon" aria-label="下一篇" href="../../../../27/Journal/Monthly-Log/5%E6%9C%8827%E6%97%A5%E5%AD%A6%E4%B9%A0%E6%83%85%E5%86%B5/"><i class="fa-solid fa-chevron-right" aria-hidden="true" onmouseover="$('#i-next').toggle();" onmouseout="$('#i-next').toggle();"></i></a></li>
         
         <li><a class="icon" aria-label="返回顶部" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa-solid fa-chevron-up" aria-hidden="true" onmouseover="$('#i-top').toggle();" onmouseout="$('#i-top').toggle();"></i></a></li>
         <li><a class="icon" aria-label="分享文章" href="#"><i class="fa-solid fa-share-alt" aria-hidden="true" onmouseover="$('#i-share').toggle();" onmouseout="$('#i-share').toggle();" onclick="$('#share').toggle();return false;"></i></a></li>
@@ -147,7 +140,13 @@
     
     <div class="content index py4 ">
         
-        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+        <nav class="autumn-nav" aria-label="博客导航">
+  <a class="autumn-brand" href="../../../../../../index.html">混吃等死</a>
+  <a href="../../../../../../archives/index.html">归档</a>
+  <a href="../../../../../../categories/index.html">分类</a>
+  <a href="../../../../../../about/index.html">关于</a>
+</nav>
+<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
   <header>
     
     <h1 class="posttitle p-name" itemprop="name headline">
@@ -172,7 +171,7 @@
       
     <div class="article-category">
         <i class="fa-solid fa-archive"></i>
-        <a class="category-link" href="/categories/Journal/">Journal</a> › <a class="category-link" href="/categories/Journal/English/">English</a>
+        <a class="category-link" href="../../../../../../categories/Journal/">Journal</a> › <a class="category-link" href="../../../../../../categories/Journal/English/">English</a>
     </div>
 
 
@@ -183,6 +182,7 @@
   
 
   <div class="content e-content" itemprop="articleBody">
+    
     <p><img src="https://raw.githubusercontent.com/utmux/pictures/main/img/a9cd129f0b732e3ad6f41986df36b4c1.png" alt="image-20220528161912416" /></p>
 <p><img src="https://raw.githubusercontent.com/utmux/pictures/main/img/bdc36d4165e25a3c8937ad45c5c7d007.png" alt="image-20220528161919172" /></p>
 <p><img src="https://raw.githubusercontent.com/utmux/pictures/main/img/3e4052519891362da9ee89ff8bb961b6.png" alt="image-20220528161925530" /></p>
@@ -202,21 +202,21 @@
     <div id="nav-footer" style="display: none">
       <ul>
         
-          <li><a href="/">首页</a></li>
+          <li><a href="../../../../../../index.html">首页</a></li>
         
-          <li><a href="/categories/Embedded-Linux/">嵌入式/Linux</a></li>
+          <li><a href="../../../../../../categories/Embedded-Linux/index.html">嵌入式/Linux</a></li>
         
-          <li><a href="/categories/Programming/">编程算法</a></li>
+          <li><a href="../../../../../../categories/Programming/index.html">编程算法</a></li>
         
-          <li><a href="/categories/Research-AI/">学术研究</a></li>
+          <li><a href="../../../../../../categories/Research-AI/index.html">学术研究</a></li>
         
-          <li><a href="/categories/Journal/">生活随笔</a></li>
+          <li><a href="../../../../../../categories/Journal/index.html">生活随笔</a></li>
         
-          <li><a href="/archives/">时间轴</a></li>
+          <li><a href="../../../../../../archives/index.html">时间轴</a></li>
         
-          <li><a href="/about/">关于</a></li>
+          <li><a href="../../../../../../about/index.html">关于</a></li>
         
-          <li><a href="/search/">搜索</a></li>
+          <li><a href="../../../../../../search/index.html">搜索</a></li>
         
       </ul>
     </div>
@@ -264,21 +264,21 @@
     <nav>
       <ul>
         <!--
-       --><li><a href="/">首页</a></li><!--
+       --><li><a href="../../../../../../index.html">首页</a></li><!--
      --><!--
-       --><li><a href="/categories/Embedded-Linux/">嵌入式/Linux</a></li><!--
+       --><li><a href="../../../../../../categories/Embedded-Linux/index.html">嵌入式/Linux</a></li><!--
      --><!--
-       --><li><a href="/categories/Programming/">编程算法</a></li><!--
+       --><li><a href="../../../../../../categories/Programming/index.html">编程算法</a></li><!--
      --><!--
-       --><li><a href="/categories/Research-AI/">学术研究</a></li><!--
+       --><li><a href="../../../../../../categories/Research-AI/index.html">学术研究</a></li><!--
      --><!--
-       --><li><a href="/categories/Journal/">生活随笔</a></li><!--
+       --><li><a href="../../../../../../categories/Journal/index.html">生活随笔</a></li><!--
      --><!--
-       --><li><a href="/archives/">时间轴</a></li><!--
+       --><li><a href="../../../../../../archives/index.html">时间轴</a></li><!--
      --><!--
-       --><li><a href="/about/">关于</a></li><!--
+       --><li><a href="../../../../../../about/index.html">关于</a></li><!--
      --><!--
-       --><li><a href="/search/">搜索</a></li><!--
+       --><li><a href="../../../../../../search/index.html">搜索</a></li><!--
      -->
       </ul>
     </nav>
@@ -289,32 +289,39 @@
     <!-- styles -->
 
 
-
-  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"/>
+ 
+  <link
+    rel="preload"
+    href="../../../../../../lib/font-awesome/css/all.min.css"
+    as="style"
+    onload="this.onload=null;this.rel='stylesheet'"
+  />
+  <noscript
+    ><link
+      rel="stylesheet"
+      href="../../../../../../lib/font-awesome/css/all.min.css"
+  /></noscript>
 
 
     <!-- jquery -->
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" crossorigin="anonymous"></script>
+  
+<script src="../../../../../../lib/jquery/jquery.min.js"></script>
+
 
 
 
 
 <!-- Mermaid Support -->
 
-  <script src='https://unpkg.com/mermaid@10.8.0/dist/mermaid.min.js'></script>
-  <script>
-    if (window.mermaid) {
-      mermaid.initialize({theme: 'forest'});
-    }
-  </script>
-
 
 
 <!-- clipboard -->
 
   
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.7/clipboard.min.js" crossorigin="anonymous"></script>
+    
+<script src="../../../../../../lib/clipboard/clipboard.min.js"></script>
+
   
   <script type="text/javascript">
   $(function() {
@@ -337,7 +344,7 @@
   </script>
 
 
-<script src="/js/main.js"></script>
+<script src="../../../../../../js/main.js"></script>
 
 <!-- search -->
 
@@ -349,5 +356,7 @@
 
 <!-- utterances Comments -->
 
+
 </body>
+
 </html>
