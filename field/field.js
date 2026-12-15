@@ -19,7 +19,16 @@ function line(c,w,x,y,u,v){
 const sky=layer(),blue=ctx.createLinearGradient(0,0,0,470);
 blue.addColorStop(0,'#68add9');blue.addColorStop(.54,'#b2d9e9');blue.addColorStop(1,'#fff3ce');
 ctx.fillStyle=blue;ctx.fillRect(0,0,1600,720);
-const clouds=layer();
+// Each cloud reaches at most 3 radii sideways. Leave transparent margins
+// around the entire group, including above the mobile skyline.
+const cloudPadX=160,cloudPadY=64,cloudSpeed=2;
+const clouds=layer(2048,512);
+ctx.translate(cloudPadX,cloudPadY);
+function drawClouds(c,time){
+ const offset=(time*cloudSpeed+cloudPadX)%clouds.width;
+ c.drawImage(clouds,-offset,-cloudPadY);
+ c.drawImage(clouds,clouds.width-offset,-cloudPadY);
+}
 function cloud(x,y,r){
  for(let k=0;k<65;k++){
   const dx=rnd(4)-2, size=r*(.12+rnd(.32))*(1.25-Math.abs(dx)*.34);
@@ -230,7 +239,8 @@ function draw(t){
  const mobile=view.clientWidth<700;
  c.setTransform(1,0,0,1,0,0);c.drawImage(sky,0,0);
  if(mobile)c.setTransform(1.75,0,0,.77,-817,166);
- c.drawImage(clouds,60*Math.sin(t*.034),0);c.drawImage(land,0,0);
+ drawClouds(c,t);
+ c.drawImage(land,0,0);
  drawTrees(t);
  drawLeaves(t);
  c.drawImage(glow,0,0);
@@ -267,7 +277,7 @@ draw(t);
 schedule();
 const audio=document.querySelector('audio'),track=document.querySelector('#track');
 track.volume=.34;
-audio.volume=.22;
+audio.volume=.35;
 let birdTimer;
 function playBird(){
  birdTimer=undefined;
