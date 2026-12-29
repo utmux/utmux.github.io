@@ -242,20 +242,32 @@ function draw(t){
  drawClouds(c,t);
  c.drawImage(land,0,0);
  drawTrees(t);
- drawLeaves(t);
+ if(!quietMotion())drawLeaves(t);
  c.drawImage(glow,0,0);
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const touchScreen=matchMedia('(pointer: coarse)');
 let t=0,last=0,frameId=0,requestedMotion=false;
+function quietMotion(){return reduced.matches&&!requestedMotion}
+function canAnimate(){
+ return !document.hidden&&(!quietMotion()||touchScreen.matches||view.clientWidth<700);
+}
 function schedule(){
- if(!frameId&&!document.hidden&&(!reduced.matches||requestedMotion)){
+ if(!frameId&&canAnimate()){
   frameId=requestAnimationFrame(frame);
  }
 }
 function frame(now){
  frameId=0;
- if(reduced.matches&&!requestedMotion)return;
- if(now-last>=33){t+=Math.min(.08,(now-last)/1000);draw(t);last=now}
+ if(!canAnimate())return;
+ // A slow breeze without falling leaves until a tap in reduced-motion mode.
+ const quiet=quietMotion();
+ if(now-last>=(quiet?50:33)){
+  t+=Math.min(.08,(now-last)/1000)*(quiet ? .5 : 1);
+  if(quiet)lastLeafTime=t;
+  draw(t);
+  last=now;
+ }
  schedule();
 }
 function enableMotion(){
@@ -272,7 +284,7 @@ document.querySelector('header').addEventListener('click',e=>{
  if(!e.target.closest('a'))enableMotion();
 });
 document.addEventListener('visibilitychange',schedule);
-window.addEventListener('resize',()=>draw(t));
+window.addEventListener('resize',()=>{draw(t);schedule()});
 draw(t);
 schedule();
 const audio=document.querySelector('audio'),track=document.querySelector('#track');
